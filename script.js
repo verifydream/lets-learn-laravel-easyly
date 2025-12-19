@@ -219,9 +219,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Floating icons animation in hero
     const floatingIcons = document.querySelectorAll('.floating-icon');
+    const iconIntervals = [];
+    
     floatingIcons.forEach(icon => {
         // Add random movement
-        setInterval(() => {
+        const intervalId = setInterval(() => {
             const randomX = Math.random() * 20 - 10;
             const randomY = Math.random() * 20 - 10;
             const currentTransform = window.getComputedStyle(icon).transform;
@@ -230,6 +232,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 icon.style.transform = `${currentTransform} translate(${randomX}px, ${randomY}px)`;
             }
         }, 3000);
+        
+        iconIntervals.push(intervalId);
+    });
+    
+    // Cleanup intervals on page unload
+    window.addEventListener('beforeunload', function() {
+        iconIntervals.forEach(intervalId => clearInterval(intervalId));
     });
 
     // Scroll indicator hide on scroll
@@ -323,26 +332,55 @@ document.addEventListener('DOMContentLoaded', function() {
         
         example.addEventListener('click', function() {
             const code = this.querySelector('code').textContent;
-            navigator.clipboard.writeText(code).then(() => {
-                // Show copied message
-                const message = document.createElement('div');
-                message.textContent = 'Copied!';
-                message.style.position = 'absolute';
-                message.style.top = '10px';
-                message.style.right = '10px';
-                message.style.background = '#10b981';
-                message.style.color = 'white';
-                message.style.padding = '5px 10px';
-                message.style.borderRadius = '5px';
-                message.style.fontSize = '12px';
-                this.appendChild(message);
-                
-                setTimeout(() => {
-                    message.remove();
-                }, 2000);
-            });
+            
+            // Try using clipboard API with fallback
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(code).then(() => {
+                    showCopiedMessage(this);
+                }).catch(err => {
+                    console.warn('Clipboard API failed:', err);
+                    fallbackCopyText(code);
+                });
+            } else {
+                // Fallback for older browsers or non-HTTPS
+                fallbackCopyText(code);
+            }
         });
     });
+    
+    function showCopiedMessage(element) {
+        const message = document.createElement('div');
+        message.textContent = 'Copied!';
+        message.style.position = 'absolute';
+        message.style.top = '10px';
+        message.style.right = '10px';
+        message.style.background = '#10b981';
+        message.style.color = 'white';
+        message.style.padding = '5px 10px';
+        message.style.borderRadius = '5px';
+        message.style.fontSize = '12px';
+        element.appendChild(message);
+        
+        setTimeout(() => {
+            message.remove();
+        }, 2000);
+    }
+    
+    function fallbackCopyText(text) {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-999999px';
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+            document.execCommand('copy');
+            console.log('Text copied using fallback method');
+        } catch (err) {
+            console.error('Fallback copy failed:', err);
+        }
+        document.body.removeChild(textArea);
+    }
 
     // Feature list items animation
     const featureLists = document.querySelectorAll('.feature-list');
