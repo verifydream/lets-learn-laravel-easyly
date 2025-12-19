@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Laravel dengan Mudah - Interactive Learning Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fab fa-laravel"></i>
+                <span>Learn Laravel</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#levels" class="nav-link">Learning Paths</a></li>
+                <li><a href="#components" class="nav-link">Components</a></li>
+                <li><a href="#starter-kits" class="nav-link">Starter Kits</a></li>
+                <li><a href="#comparison" class="nav-link">Pros & Cons</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="floating-icon" style="top: 10%; left: 10%;"><i class="fab fa-php"></i></div>
+            <div class="floating-icon" style="top: 60%; left: 15%;"><i class="fas fa-database"></i></div>
+            <div class="floating-icon" style="top: 20%; right: 20%;"><i class="fas fa-code"></i></div>
+            <div class="floating-icon" style="bottom: 20%; right: 10%;"><i class="fas fa-server"></i></div>
+            <div class="floating-icon" style="bottom: 40%; left: 20%;"><i class="fab fa-laravel"></i></div>
+        </div>
+        <div class="container hero-content">
+            <h1 class="fade-in">Belajar Laravel dengan Mudah dan Interaktif</h1>
+            <p class="fade-in delay-1">Platform pembelajaran Laravel yang menyenangkan untuk semua level - Beginner hingga Senior Developer</p>
+            <div class="hero-buttons fade-in delay-2">
+                <a href="#levels" class="btn btn-primary pulse">Mulai Belajar</a>
+                <a href="#components" class="btn btn-secondary">Eksplorasi Fitur</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Learning Paths Section -->
+    <section id="levels" class="section">
+        <div class="container">
+            <h2 class="section-title">Pilih Jalur Pembelajaran Anda</h2>
+            <p class="section-subtitle">Mulai dari level yang sesuai dengan kemampuan Anda</p>
+            
+            <div class="cards-grid">
+                <!-- Beginner Card -->
+                <div class="level-card beginner-card" data-level="beginner">
+                    <div class="card-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Beginner</h3>
+                    <p>Untuk pemula yang baru mulai belajar Laravel dan PHP</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Pengenalan PHP Dasar</li>
+                        <li><i class="fas fa-check"></i> Instalasi & Setup Laravel</li>
+                        <li><i class="fas fa-check"></i> MVC Architecture</li>
+                        <li><i class="fas fa-check"></i> Routing & Controllers</li>
+                        <li><i class="fas fa-check"></i> Blade Templating</li>
+                        <li><i class="fas fa-check"></i> Database Migrations</li>
+                    </ul>
+                    <button class="btn btn-outline expand-btn" data-target="beginner-content">
+                        Pelajari Lebih Lanjut <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Junior Card -->
+                <div class="level-card junior-card" data-level="junior">
+                    <div class="card-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Junior Developer</h3>
+                    <p>Tingkatkan skill dengan konsep intermediate</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Eloquent ORM</li>
+                        <li><i class="fas fa-check"></i> Authentication & Authorization</li>
+                        <li><i class="fas fa-check"></i> Form Validation</li>
+                        <li><i class="fas fa-check"></i> API Development</li>
+                        <li><i class="fas fa-check"></i> File Storage & Upload</li>
+                        <li><i class="fas fa-check"></i> Email & Notifications</li>
+                    </ul>
+                    <button class="btn btn-outline expand-btn" data-target="junior-content">
+                        Pelajari Lebih Lanjut <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Senior Card -->
+                <div class="level-card senior-card" data-level="senior">
+                    <div class="card-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Senior Developer</h3>
+                    <p>Kuasai konsep advanced dan best practices</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Design Patterns</li>
+                        <li><i class="fas fa-check"></i> Testing (Unit & Feature)</li>
+                        <li><i class="fas fa-check"></i> Queue & Jobs</li>
+                        <li><i class="fas fa-check"></i> Events & Broadcasting</li>
+                        <li><i class="fas fa-check"></i> Performance Optimization</li>
+                        <li><i class="fas fa-check"></i> Microservices & Architecture</li>
+                    </ul>
+                    <button class="btn btn-outline expand-btn" data-target="senior-content">
+                        Pelajari Lebih Lanjut <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Content Sections (Hidden by default) -->
+    <div id="beginner-content" class="detailed-content">
+        <div class="container">
+            <button class="close-btn"><i class="fas fa-times"></i></button>
+            <h2>Jalur Pembelajaran Beginner</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-play-circle"></i></div>
+                    <div class="timeline-content">
+                        <h3>1. Pengenalan PHP Dasar</h3>
+                        <p>Pelajari syntax PHP, variabel, tipe data, dan control structures</p>
+                        <div class="code-example">
+                            <code>&lt;?php<br>$nama = "Laravel";<br>echo "Halo " . $nama;<br>?&gt;</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-download"></i></div>
+                    <div class="timeline-content">
+                        <h3>2. Instalasi & Setup Laravel</h3>
+                        <p>Install Composer, PHP, dan buat project Laravel pertama Anda</p>
+                        <div class="code-example">
+                            <code>composer create-project laravel/laravel my-app</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-sitemap"></i></div>
+                    <div class="timeline-content">
+                        <h3>3. MVC Architecture</h3>
+                        <p>Pahami konsep Model-View-Controller dalam Laravel</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-route"></i></div>
+                    <div class="timeline-content">
+                        <h3>4. Routing & Controllers</h3>
+                        <p>Buat routes dan controllers untuk handle HTTP requests</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="junior-content" class="detailed-content">
+        <div class="container">
+            <button class="close-btn"><i class="fas fa-times"></i></button>
+            <h2>Jalur Pembelajaran Junior Developer</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-database"></i></div>
+                    <div class="timeline-content">
+                        <h3>1. Eloquent ORM</h3>
+                        <p>Master database operations dengan Eloquent ORM</p>
+                        <div class="code-example">
+                            <code>$users = User::where('active', 1)->get();</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-lock"></i></div>
+                    <div class="timeline-content">
+                        <h3>2. Authentication & Authorization</h3>
+                        <p>Implementasi sistem login, register, dan permission</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-exchange-alt"></i></div>
+                    <div class="timeline-content">
+                        <h3>3. API Development</h3>
+                        <p>Buat RESTful API dengan Laravel Sanctum atau Passport</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="senior-content" class="detailed-content">
+        <div class="container">
+            <button class="close-btn"><i class="fas fa-times"></i></button>
+            <h2>Jalur Pembelajaran Senior Developer</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-puzzle-piece"></i></div>
+                    <div class="timeline-content">
+                        <h3>1. Design Patterns</h3>
+                        <p>Repository Pattern, Service Layer, Factory Pattern, dll</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-vial"></i></div>
+                    <div class="timeline-content">
+                        <h3>2. Testing</h3>
+                        <p>Unit testing, Feature testing, dan TDD dengan PHPUnit</p>
+                        <div class="code-example">
+                            <code>php artisan test</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-tasks"></i></div>
+                    <div class="timeline-content">
+                        <h3>3. Queue & Jobs</h3>
+                        <p>Background processing untuk task yang memakan waktu</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Components Section -->
+    <section id="components" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Komponen Laravel</h2>
+            <p class="section-subtitle">Ekosistem lengkap untuk development modern</p>
+            
+            <div class="components-grid">
+                <div class="component-card">
+                    <div class="component-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Authentication</h3>
+                    <p>Sistem auth yang powerful dengan Laravel Breeze, Jetstream, dan Fortify</p>
+                </div>
+                
+                <div class="component-card">
+                    <div class="component-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h3>Authorization</h3>
+                    <p>Gates dan Policies untuk mengatur akses user</p>
+                </div>
+                
+                <div class="component-card">
+                    <div class="component-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Eloquent ORM</h3>
+                    <p>Database abstraction layer yang elegan dan ekspresif</p>
+                </div>
+                
+                <div class="component-card">
+                    <div class="component-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Blade Templates</h3>
+                    <p>Template engine yang powerful dengan syntax yang clean</p>
+                </div>
+                
+                <div class="component-card">
+                    <div class="component-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Mail & Notifications</h3>
+                    <p>Kirim email dan notifikasi dengan mudah</p>
+                </div>
+                
+                <div class="component-card">
+                    <div class="component-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3>Queue System</h3>
+                    <p>Background job processing untuk performa optimal</p>
+                </div>
+                
+                <div class="component-card">
+                    <div class="component-icon">
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                    <h3>Task Scheduling</h3>
+                    <p>Cron job management dengan syntax yang mudah</p>
+                </div>
+                
+                <div class="component-card">
+                    <div class="component-icon">
+                        <i class="fas fa-broadcast-tower"></i>
+                    </div>
+                    <h3>Broadcasting</h3>
+                    <p>Real-time events dengan WebSockets</p>
+                </div>
+                
+                <div class="component-card">
+                    <div class="component-icon">
+                        <i class="fas fa-memory"></i>
+                    </div>
+                    <h3>Cache</h3>
+                    <p>Multiple cache backends untuk performa maksimal</p>
+                </div>
+                
+                <div class="component-card">
+                    <div class="component-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <h3>Storage</h3>
+                    <p>File storage abstraction untuk local dan cloud</p>
+                </div>
+                
+                <div class="component-card">
+                    <div class="component-icon">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <h3>API Resources</h3>
+                    <p>Transform models menjadi JSON responses</p>
+                </div>
+                
+                <div class="component-card">
+                    <div class="component-icon">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h3>Testing</h3>
+                    <p>Testing tools dengan PHPUnit dan Pest</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Starter Kits Section -->
+    <section id="starter-kits" class="section">
+        <div class="container">
+            <h2 class="section-title">Laravel Starter Kits</h2>
+            <p class="section-subtitle">Mulai project dengan foundation yang solid</p>
+            
+            <div class="starter-kits-grid">
+                <div class="kit-card breeze-card">
+                    <div class="kit-header">
+                        <i class="fas fa-wind"></i>
+                        <h3>Laravel Breeze</h3>
+                    </div>
+                    <p class="kit-description">Implementasi authentication yang minimal dan sederhana</p>
+                    <ul class="kit-features">
+                        <li><i class="fas fa-check-circle"></i> Login, Register, Logout</li>
+                        <li><i class="fas fa-check-circle"></i> Password Reset</li>
+                        <li><i class="fas fa-check-circle"></i> Email Verification</li>
+                        <li><i class="fas fa-check-circle"></i> Pilihan: Blade, React, Vue, atau Livewire</li>
+                    </ul>
+                    <div class="kit-badge">Perfect for Beginners</div>
+                </div>
+                
+                <div class="kit-card jetstream-card">
+                    <div class="kit-header">
+                        <i class="fas fa-rocket"></i>
+                        <h3>Laravel Jetstream</h3>
+                    </div>
+                    <p class="kit-description">Full-featured starter kit dengan fitur advanced</p>
+                    <ul class="kit-features">
+                        <li><i class="fas fa-check-circle"></i> Two-Factor Authentication</li>
+                        <li><i class="fas fa-check-circle"></i> Team Management</li>
+                        <li><i class="fas fa-check-circle"></i> API Token Management</li>
+                        <li><i class="fas fa-check-circle"></i> Session Management</li>
+                        <li><i class="fas fa-check-circle"></i> Livewire atau Inertia.js</li>
+                    </ul>
+                    <div class="kit-badge">Production Ready</div>
+                </div>
+                
+                <div class="kit-card sanctum-card">
+                    <div class="kit-header">
+                        <i class="fas fa-key"></i>
+                        <h3>Laravel Sanctum</h3>
+                    </div>
+                    <p class="kit-description">API authentication untuk SPA dan mobile apps</p>
+                    <ul class="kit-features">
+                        <li><i class="fas fa-check-circle"></i> Token-based Authentication</li>
+                        <li><i class="fas fa-check-circle"></i> SPA Authentication</li>
+                        <li><i class="fas fa-check-circle"></i> Mobile API Tokens</li>
+                        <li><i class="fas fa-check-circle"></i> Simple & Lightweight</li>
+                    </ul>
+                    <div class="kit-badge">API Focused</div>
+                </div>
+                
+                <div class="kit-card passport-card">
+                    <div class="kit-header">
+                        <i class="fas fa-passport"></i>
+                        <h3>Laravel Passport</h3>
+                    </div>
+                    <p class="kit-description">Full OAuth2 server implementation</p>
+                    <ul class="kit-features">
+                        <li><i class="fas fa-check-circle"></i> OAuth2 Authorization</li>
+                        <li><i class="fas fa-check-circle"></i> Personal Access Tokens</li>
+                        <li><i class="fas fa-check-circle"></i> Password Grant Tokens</li>
+                        <li><i class="fas fa-check-circle"></i> Client Credentials Grant</li>
+                    </ul>
+                    <div class="kit-badge">Enterprise Grade</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section id="comparison" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Kelebihan & Kekurangan Laravel</h2>
+            <p class="section-subtitle">Kenali kekuatan dan keterbatasan Laravel</p>
+            
+            <div class="comparison-container">
+                <div class="pros-card">
+                    <div class="comparison-header">
+                        <i class="fas fa-thumbs-up"></i>
+                        <h3>Kelebihan</h3>
+                    </div>
+                    <ul class="comparison-list">
+                        <li>
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <strong>Elegant Syntax</strong>
+                                <p>Code yang bersih dan mudah dibaca</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <strong>Comprehensive Documentation</strong>
+                                <p>Dokumentasi lengkap dan jelas</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <strong>Large Community</strong>
+                                <p>Komunitas besar dan aktif</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <strong>Rich Ecosystem</strong>
+                                <p>Package dan tools yang berlimpah</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <strong>Built-in Features</strong>
+                                <p>Banyak fitur sudah tersedia out-of-the-box</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <strong>Eloquent ORM</strong>
+                                <p>Database interaction yang powerful</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <strong>Artisan CLI</strong>
+                                <p>Command-line tools yang produktif</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <strong>Testing Support</strong>
+                                <p>Testing framework yang terintegrasi</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="cons-card">
+                    <div class="comparison-header">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>Kekurangan</h3>
+                    </div>
+                    <ul class="comparison-list">
+                        <li>
+                            <i class="fas fa-minus-circle"></i>
+                            <div>
+                                <strong>Performance Overhead</strong>
+                                <p>Lebih lambat dibanding micro-frameworks</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-minus-circle"></i>
+                            <div>
+                                <strong>Learning Curve</strong>
+                                <p>Butuh waktu untuk master semua fitur</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-minus-circle"></i>
+                            <div>
+                                <strong>Heavy Framework</strong>
+                                <p>Ukuran file lebih besar</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-minus-circle"></i>
+                            <div>
+                                <strong>Version Updates</strong>
+                                <p>Breaking changes di major updates</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-minus-circle"></i>
+                            <div>
+                                <strong>Legacy Code</strong>
+                                <p>Upgrade project lama bisa challenging</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Libraries & Packages Section -->
+    <section id="libraries" class="section">
+        <div class="container">
+            <h2 class="section-title">Popular Laravel Libraries & Packages</h2>
+            <p class="section-subtitle">Extend Laravel dengan package-package powerful</p>
+            
+            <div class="libraries-grid">
+                <div class="library-card">
+                    <h3><i class="fas fa-table"></i> Laravel Livewire</h3>
+                    <p>Build dynamic interfaces tanpa meninggalkan comfort zone Laravel</p>
+                </div>
+                <div class="library-card">
+                    <h3><i class="fas fa-bolt"></i> Inertia.js</h3>
+                    <p>Build SPA dengan server-side routing</p>
+                </div>
+                <div class="library-card">
+                    <h3><i class="fas fa-eye"></i> Laravel Telescope</h3>
+                    <p>Debug assistant untuk development</p>
+                </div>
+                <div class="library-card">
+                    <h3><i class="fas fa-compass"></i> Laravel Horizon</h3>
+                    <p>Dashboard untuk monitor queue system</p>
+                </div>
+                <div class="library-card">
+                    <h3><i class="fas fa-bell"></i> Laravel Echo</h3>
+                    <p>Subscribe ke channels untuk real-time events</p>
+                </div>
+                <div class="library-card">
+                    <h3><i class="fas fa-search"></i> Laravel Scout</h3>
+                    <p>Full-text search untuk Eloquent models</p>
+                </div>
+                <div class="library-card">
+                    <h3><i class="fas fa-credit-card"></i> Laravel Cashier</h3>
+                    <p>Subscription billing dengan Stripe/Paddle</p>
+                </div>
+                <div class="library-card">
+                    <h3><i class="fas fa-share-alt"></i> Laravel Socialite</h3>
+                    <p>OAuth authentication dengan social providers</p>
+                </div>
+                <div class="library-card">
+                    <h3><i class="fas fa-lock"></i> Spatie Permission</h3>
+                    <p>Role dan permission management</p>
+                </div>
+                <div class="library-card">
+                    <h3><i class="fas fa-images"></i> Intervention Image</h3>
+                    <p>Image handling dan manipulation</p>
+                </div>
+                <div class="library-card">
+                    <h3><i class="fas fa-file-pdf"></i> Laravel DomPDF</h3>
+                    <p>Generate PDF dari HTML</p>
+                </div>
+                <div class="library-card">
+                    <h3><i class="fas fa-chart-line"></i> Laravel Debugbar</h3>
+                    <p>Debug toolbar untuk development</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Resources & Community</h2>
+            <div class="resources-grid">
+                <a href="https://laravel.com/docs" target="_blank" class="resource-card">
+                    <i class="fas fa-book"></i>
+                    <h3>Official Documentation</h3>
+                    <p>Dokumentasi lengkap Laravel</p>
+                </a>
+                <a href="https://laracasts.com" target="_blank" class="resource-card">
+                    <i class="fas fa-video"></i>
+                    <h3>Laracasts</h3>
+                    <p>Video tutorials berkualitas</p>
+                </a>
+                <a href="https://laravel-news.com" target="_blank" class="resource-card">
+                    <i class="fas fa-newspaper"></i>
+                    <h3>Laravel News</h3>
+                    <p>Latest news dan updates</p>
+                </a>
+                <a href="https://github.com/laravel/laravel" target="_blank" class="resource-card">
+                    <i class="fab fa-github"></i>
+                    <h3>GitHub</h3>
+                    <p>Source code dan contribute</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fab fa-laravel"></i>
+                    <span>Learn Laravel</span>
+                </div>
+                <p>Platform pembelajaran Laravel interaktif untuk semua level developer</p>
+                <div class="social-links">
+                    <a href="https://github.com/laravel/laravel" aria-label="Laravel on GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://twitter.com/laravelphp" aria-label="Laravel on Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.youtube.com/@LaravelPHP" aria-label="Laravel on YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://discord.gg/laravel" aria-label="Laravel Discord Community"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Learn Laravel. Built with ❤️ for the Laravel community</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
